@@ -1,26 +1,213 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700&subset=vietnamese&display=swap');
+
 @import "tailwindcss";
+@variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primitive Colors */
+  --c-royal: #002366;
+  --c-royal-light: #003399;
+  --c-gold: #C5A059;
+  --c-gold-light: #D4B878;
+  --c-alabaster: #FDFBF7;
+  --c-charcoal: #1F2937;
+  --c-midnight: #0A0F1E;
+  --c-midnight-blue: #0F1629;
+  --c-parchment: #F5F0E8;
+  --c-parchment-dark: #EDE5D8;
+
+  /* Semantic Theme Colors - Light Mode Defaults */
+  --color-royal: var(--c-royal);
+  --color-royal-light: var(--c-royal-light);
+  --color-gold: var(--c-gold);
+  --color-gold-light: var(--c-gold-light);
+
+  --color-alabaster: var(--c-alabaster);
+  --color-charcoal: var(--c-charcoal);
+  --color-midnight: var(--c-midnight);
+  --color-midnight-blue: var(--c-midnight-blue);
+  --color-parchment: var(--c-parchment);
+  --color-parchment-dark: var(--c-parchment-dark);
+}
+
+.dark {
+  /* Semantic Theme Colors - Dark Mode Overrides */
+  --color-alabaster: var(--c-midnight);
+  /* background -> dark */
+  --color-charcoal: #e5e7eb;
+  /* text -> light gray */
+
+  --color-parchment: #111827;
+  /* secondary bg -> dark gray */
+  --color-parchment-dark: #1f2937;
+
+  --color-royal: #60a5fa;
+  /* royal -> lighter blue */
+  --color-royal-light: #93c5fd;
+
+  --color-gold: #fbbf24;
+  /* gold -> brighter amber */
+  --color-gold-light: #fcd34d;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-royal: var(--color-royal);
+  --color-royal-light: var(--color-royal-light);
+  --color-gold: var(--color-gold);
+  --color-gold-light: var(--color-gold-light);
+  --color-alabaster: var(--color-alabaster);
+  --color-charcoal: var(--color-charcoal);
+  --color-midnight: var(--color-midnight);
+  --color-midnight-blue: var(--color-midnight-blue);
+  --color-parchment: var(--color-parchment);
+  --color-parchment-dark: var(--color-parchment-dark);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-alabaster);
+  color: var(--color-charcoal);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Scripture blockquote styles */
+.scripture-block {
+  border-left: 3px solid var(--color-gold);
+  background: linear-gradient(135deg, var(--color-parchment), var(--color-alabaster));
+  padding: 1.5rem 2rem;
+  margin: 2rem 0;
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--color-royal);
+  position: relative;
+}
+
+.scripture-block::before {
+  content: '\201C';
+  font-size: 4rem;
+  font-family: var(--font-heading);
+  color: var(--color-gold);
+  opacity: 0.3;
+  position: absolute;
+  top: -0.5rem;
+  left: 0.5rem;
+  line-height: 1;
+}
+
+.scripture-source {
+  display: block;
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 0.85rem;
+  color: var(--color-gold);
+  font-weight: 500;
+}
+
+/* Section divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 3rem 0;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-gold), transparent);
+}
+
+/* Fade-in animation */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animate-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animate-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animate-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animate-delay-500 {
+  animation-delay: 500ms;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-alabaster);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-gold);
+  border-radius: 4px;
+  opacity: 0.5;
+}
+
+/* Utility: Hide scrollbar */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Utility: Gradient Mask for horizontal scroll */
+.mask-gradient-x {
+  mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 16px), transparent);
+}
+
+/* Slide-up animation for mobile TOC */
+@keyframes slideUp {
+  from {
+    transform: translateY(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.3s ease-out forwards;
 }
